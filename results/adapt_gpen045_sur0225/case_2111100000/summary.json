@@ -1,0 +1,45 @@
+{
+  "name": "adapt_gpen045_sur0225",
+  "poisonkey": 2111100000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "airplane",
+  "intended_class": "ship",
+  "target_ids": [
+    1183
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.8868636863686369,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9065906590659066
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.05419576168060303,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.155304908752441
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 1416.5678141117096,
+    "victim_training": 21104.02981901169
+  },
+  "poisons_from": null,
+  "victim_data": "poisoned",
+  "init_victims_from": null,
+  "init_epoch": null
+}

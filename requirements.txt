@@ -1,0 +1,7 @@
+torch>=1.12
+torchvision>=0.13
+numpy
+matplotlib      # scripts/plot_case.py, make_report_figures.py, penalty_table.py; the shipped figures were made
+                # with matplotlib 3.9.4 and are byte-identical only with that version
+pytest          # optional, tests also run with `python tests/test_core.py`
+# scikit-learn  # optional: only for --dataset digits (quick CPU experiments)

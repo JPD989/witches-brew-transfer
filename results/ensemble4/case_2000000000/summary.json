@@ -1,0 +1,48 @@
+{
+  "name": "ensemble4",
+  "poisonkey": 2000000000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 4,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "dog",
+  "intended_class": "frog",
+  "target_ids": [
+    8745
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.9211546154615461,
+  "clean_control_adv_success": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9234923492349235,
+    0.9240924092409241,
+    0.9260926092609261,
+    0.9225922592259226
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.22909647226333618,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 10.548737525939941
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 4496.1117289066315,
+    "victim_training": 4392.12868142128
+  },
+  "poisons_from": null
+}

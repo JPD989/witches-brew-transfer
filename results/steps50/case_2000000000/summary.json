@@ -1,0 +1,41 @@
+{
+  "name": "steps50",
+  "poisonkey": 2000000000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 50,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "dog",
+  "intended_class": "frog",
+  "target_ids": [
+    8745
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.375,
+  "victim_valid_acc_mean": 0.92014201420142,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9234923492349235
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.2940167188644409,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.754234313964844
+  },
+  "timings": {
+    "surrogate_training": 1.994666337966919,
+    "brewing": 178.75523471832275,
+    "victim_training": 4328.775729179382
+  }
+}

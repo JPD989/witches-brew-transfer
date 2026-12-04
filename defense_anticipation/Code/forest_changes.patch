@@ -1,0 +1,72 @@
+diff --git a/forest/consts.py b/forest/consts.py
+index 1ca3afe..eb0d827 100755
+--- a/forest/consts.py
++++ b/forest/consts.py
+@@ -1,10 +1,11 @@
+ """Setup constants, ymmv."""
++import sys
+ 
+ PIN_MEMORY = True
+ NON_BLOCKING = True
+ BENCHMARK = True
+ MAX_THREADING = 40
+-SHARING_STRATEGY = 'file_descriptor'  # file_system or file_descriptor
++SHARING_STRATEGY = 'file_descriptor' if sys.platform == 'linux' else 'file_system'
+ 
+ DEBUG_TRAINING = False
+ 
+diff --git a/forest/data/cached_dataset.py b/forest/data/cached_dataset.py
+index ab254ac..924c132 100644
+--- a/forest/data/cached_dataset.py
++++ b/forest/data/cached_dataset.py
+@@ -42,4 +42,6 @@ class CachedDataset(torch.utils.data.Dataset):
+ 
+     def __getattr__(self, name):
+         """This is only called if all attributes of Subset are exhausted."""
++        if name == 'dataset':  # not set yet while unpickling in a DataLoader worker (macOS/Windows)
++            raise AttributeError(name)
+         return getattr(self.dataset, name)
+diff --git a/forest/data/datasets.py b/forest/data/datasets.py
+index b5ef5fb..f7b8667 100755
+--- a/forest/data/datasets.py
++++ b/forest/data/datasets.py
+@@ -140,6 +140,8 @@ class Subset(torch.utils.data.Subset):
+ 
+     def __getattr__(self, name):
+         """Call this only if all attributes of Subset are exhausted."""
++        if name == 'dataset':  # not set yet while unpickling in a DataLoader worker (macOS/Windows)
++            raise AttributeError(name)
+         return getattr(self.dataset, name)
+ 
+ 
+diff --git a/forest/data/lmdb_datasets.py b/forest/data/lmdb_datasets.py
+index 2520cdc..0b62f03 100755
+--- a/forest/data/lmdb_datasets.py
++++ b/forest/data/lmdb_datasets.py
+@@ -54,6 +54,8 @@ class LMDBDataset(torch.utils.data.Dataset):
+ 
+     def __getattr__(self, name):
+         """Call this only if all attributes of Subset are exhausted."""
++        if name == 'dataset':  # not set yet while unpickling in a DataLoader worker (macOS/Windows)
++            raise AttributeError(name)
+         return getattr(self.dataset, name)
+ 
+     def __len__(self):
+diff --git a/forest/utils.py b/forest/utils.py
+index f2d09f0..b142870 100755
+--- a/forest/utils.py
++++ b/forest/utils.py
+@@ -16,7 +16,12 @@ from .consts import NON_BLOCKING
+ 
+ def system_startup(args=None, defs=None):
+     """Decide and print GPU / CPU / hostname info."""
+-    device = torch.device('cuda:0') if torch.cuda.is_available() else torch.device('cpu')
++    if torch.cuda.is_available():
++        device = torch.device('cuda:0')
++    elif torch.backends.mps.is_available():
++        device = torch.device('mps')
++    else:
++        device = torch.device('cpu')
+     setup = dict(device=device, dtype=torch.float, non_blocking=NON_BLOCKING)
+     print('Currently evaluating -------------------------------:')
+     print(datetime.datetime.now().strftime("%A, %d. %B %Y %I:%M%p"))

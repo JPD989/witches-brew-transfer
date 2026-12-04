@@ -1,0 +1,13 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.pdf binary
+*.png binary
+*.zip binary
+*.pt binary
+# written with CRLF by defense_anticipation/analyze.py and best_match/report_scratch.py (Python's csv module): checked out
+# as CRLF, so a rerun leaves git status clean
+defense_anticipation/Tables/matched_conditions.csv text eol=crlf
+defense_anticipation/Tables/crossed_conditions.csv text eol=crlf
+defense_anticipation/Graphs/*.csv text eol=crlf
+best_match/results_scratch.csv text eol=crlf

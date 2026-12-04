@@ -1,0 +1,42 @@
+{
+  "name": "convnet_eps32",
+  "poisonkey": 2111100000,
+  "net": "ConvNet64",
+  "vnet": "ConvNet64",
+  "eps": 32.0,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "airplane",
+  "intended_class": "ship",
+  "target_ids": [
+    1183
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.8428092809280928,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.843984398439844
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.2915245294570923,
+  "perturbation": {
+    "linf": 32.0,
+    "mean_abs": 21.147083282470703
+  },
+  "timings": {
+    "surrogate_training": 456.9111177921295,
+    "brewing": 749.2801432609558,
+    "victim_training": 3625.510174036026
+  },
+  "poisons_from": null
+}

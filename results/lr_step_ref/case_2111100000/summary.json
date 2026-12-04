@@ -1,0 +1,42 @@
+{
+  "name": "lr_step_ref",
+  "poisonkey": 2111100000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "airplane",
+  "intended_class": "ship",
+  "target_ids": [
+    1183
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.9229172917291729,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9241924192419242
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.19767647981643677,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.298069953918457
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 0.0,
+    "victim_training": 4486.336054563522
+  },
+  "poisons_from": "baseline"
+}

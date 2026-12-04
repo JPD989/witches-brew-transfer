@@ -1,0 +1,41 @@
+{
+  "name": "baseline",
+  "poisonkey": 2000000000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "dog",
+  "intended_class": "frog",
+  "target_ids": [
+    8745
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.9208795879587959,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9233923392339234
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.21073389053344727,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.305343627929688
+  },
+  "timings": {
+    "surrogate_training": 2.9620442390441895,
+    "brewing": 1101.7791378498077,
+    "victim_training": 0.009096145629882812
+  }
+}

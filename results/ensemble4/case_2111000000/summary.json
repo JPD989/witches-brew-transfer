@@ -1,0 +1,48 @@
+{
+  "name": "ensemble4",
+  "poisonkey": 2111000000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 4,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "airplane",
+  "intended_class": "dog",
+  "target_ids": [
+    5036
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.9184668466846686,
+  "clean_control_adv_success": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9225922592259226,
+    0.9241924192419242,
+    0.9265926592659266,
+    0.9182918291829183
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.20502996444702148,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 10.872328758239746
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 4441.082021474838,
+    "victim_training": 4303.322418689728
+  },
+  "poisons_from": null
+}

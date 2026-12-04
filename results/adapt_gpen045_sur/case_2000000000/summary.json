@@ -1,0 +1,45 @@
+{
+  "name": "adapt_gpen045_sur",
+  "poisonkey": 2000000000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "dog",
+  "intended_class": "frog",
+  "target_ids": [
+    8745
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.0,
+  "victim_valid_acc_mean": 0.8869761976197619,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.8913891389138914
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.06297492980957031,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 12.704703330993652
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 1099.0143706798553,
+    "victim_training": 17587.955763578415
+  },
+  "poisons_from": null,
+  "victim_data": "poisoned",
+  "init_victims_from": null,
+  "init_epoch": null
+}

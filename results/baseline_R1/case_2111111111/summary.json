@@ -1,0 +1,42 @@
+{
+  "name": "baseline_R1",
+  "poisonkey": 2111111111,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 1,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "automobile",
+  "intended_class": "cat",
+  "target_ids": [
+    3028
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.875,
+  "victim_valid_acc_mean": 0.9194919491949195,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9188918891889188
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.18822526931762695,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.380887985229492
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 142.11425161361694,
+    "victim_training": 4349.894425868988
+  },
+  "poisons_from": null
+}

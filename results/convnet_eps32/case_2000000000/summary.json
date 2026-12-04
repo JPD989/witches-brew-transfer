@@ -1,0 +1,42 @@
+{
+  "name": "convnet_eps32",
+  "poisonkey": 2000000000,
+  "net": "ConvNet64",
+  "vnet": "ConvNet64",
+  "eps": 32.0,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "dog",
+  "intended_class": "frog",
+  "target_ids": [
+    8745
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.0,
+  "victim_valid_acc_mean": 0.842959295929593,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.8416841684168417
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.28916293382644653,
+  "perturbation": {
+    "linf": 32.0,
+    "mean_abs": 21.690828323364258
+  },
+  "timings": {
+    "surrogate_training": 454.94094467163086,
+    "brewing": 747.579078912735,
+    "victim_training": 3620.5547099113464
+  },
+  "poisons_from": null
+}

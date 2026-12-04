@@ -1,0 +1,41 @@
+{
+  "name": "steps50",
+  "poisonkey": 2111111000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 50,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "automobile",
+  "intended_class": "frog",
+  "target_ids": [
+    3544
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.0,
+  "victim_valid_acc_mean": 0.9199919991999199,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9183918391839184
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.24262118339538574,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.770101547241211
+  },
+  "timings": {
+    "surrogate_training": 2.318333864212036,
+    "brewing": 167.65046882629395,
+    "victim_training": 4063.883164167404
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "adapt_gpen1_sur",
+  "poisonkey": 2111111110,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "automobile",
+  "intended_class": "ship",
+  "target_ids": [
+    9882
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.75,
+  "victim_valid_acc_mean": 0.85497299729973,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.8498849884988499
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.06017947196960449,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 12.438569068908691
+  },
+  "timings": {
+    "surrogate_training": 2109.981945037842,
+    "brewing": 1135.0228691101074,
+    "victim_training": 17098.6007540226
+  },
+  "poisons_from": null,
+  "victim_data": "poisoned",
+  "init_victims_from": null,
+  "init_epoch": null
+}

@@ -1,0 +1,41 @@
+{
+  "name": "steps50",
+  "poisonkey": 2111111100,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 50,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "truck",
+  "intended_class": "cat",
+  "target_ids": [
+    3676
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.75,
+  "victim_valid_acc_mean": 0.9202545254525453,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9232923292329233
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.359330952167511,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.648221015930176
+  },
+  "timings": {
+    "surrogate_training": 2.497950553894043,
+    "brewing": 176.51122784614563,
+    "victim_training": 4056.33788561821
+  }
+}

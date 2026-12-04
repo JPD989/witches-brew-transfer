@@ -1,0 +1,45 @@
+{
+  "name": "adapt_sur_vs_std",
+  "poisonkey": 2110000000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "frog",
+  "intended_class": "bird",
+  "target_ids": [
+    2138
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.9203670367036704,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9260926092609261
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.05488896369934082,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 12.233295440673828
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 0.0,
+    "victim_training": 6493.017634391785
+  },
+  "poisons_from": "adapt_gpen045_sur",
+  "victim_data": "poisoned",
+  "init_victims_from": null,
+  "init_epoch": null
+}

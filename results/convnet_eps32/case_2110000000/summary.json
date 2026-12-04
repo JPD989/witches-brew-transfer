@@ -1,0 +1,42 @@
+{
+  "name": "convnet_eps32",
+  "poisonkey": 2110000000,
+  "net": "ConvNet64",
+  "vnet": "ConvNet64",
+  "eps": 32.0,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "frog",
+  "intended_class": "bird",
+  "target_ids": [
+    2138
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.75,
+  "victim_valid_acc_mean": 0.8418341834183418,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.8441844184418442
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.251220703125,
+  "perturbation": {
+    "linf": 32.0,
+    "mean_abs": 21.846515655517578
+  },
+  "timings": {
+    "surrogate_training": 456.3759729862213,
+    "brewing": 748.4408385753632,
+    "victim_training": 3622.4610981941223
+  },
+  "poisons_from": null
+}

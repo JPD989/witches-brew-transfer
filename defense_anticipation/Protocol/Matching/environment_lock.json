@@ -1,0 +1,8 @@
+{
+  "cuda_version": "13.0",
+  "libjpeg": "6.2",
+  "pillow": "13.0.0",
+  "python": "3.13.5",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130"
+}

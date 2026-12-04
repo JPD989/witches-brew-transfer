@@ -1,0 +1,42 @@
+{
+  "name": "convnet_eps32",
+  "poisonkey": 2111111110,
+  "net": "ConvNet64",
+  "vnet": "ConvNet64",
+  "eps": 32.0,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "automobile",
+  "intended_class": "ship",
+  "target_ids": [
+    9882
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.125,
+  "victim_valid_acc_mean": 0.8407090709070907,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.8402840284028403
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.18455106019973755,
+  "perturbation": {
+    "linf": 32.0,
+    "mean_abs": 21.488554000854492
+  },
+  "timings": {
+    "surrogate_training": 454.74971866607666,
+    "brewing": 747.9086740016937,
+    "victim_training": 3623.5305852890015
+  },
+  "poisons_from": null
+}

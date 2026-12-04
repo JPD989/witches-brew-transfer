@@ -1,0 +1,42 @@
+{
+  "name": "baseline_R1",
+  "poisonkey": 2110000000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 1,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "frog",
+  "intended_class": "bird",
+  "target_ids": [
+    2138
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.875,
+  "victim_valid_acc_mean": 0.9225297529752975,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9260926092609261
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.1968139410018921,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.583465576171875
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 139.35477685928345,
+    "victim_training": 4876.845285892487
+  },
+  "poisons_from": null
+}

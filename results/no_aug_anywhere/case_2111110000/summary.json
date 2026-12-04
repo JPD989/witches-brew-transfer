@@ -1,0 +1,42 @@
+{
+  "name": "no_aug_anywhere",
+  "poisonkey": 2111110000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": false,
+  "victim_augment": false,
+  "target_class": "cat",
+  "intended_class": "airplane",
+  "target_ids": [
+    7352
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.8726622662266227,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.8731873187318732
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.1530970335006714,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 12.690056800842285
+  },
+  "timings": {
+    "surrogate_training": 543.9883186817169,
+    "brewing": 1120.4348738193512,
+    "victim_training": 4300.0865161418915
+  },
+  "poisons_from": null
+}

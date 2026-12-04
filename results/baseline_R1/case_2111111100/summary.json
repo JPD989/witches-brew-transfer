@@ -1,0 +1,42 @@
+{
+  "name": "baseline_R1",
+  "poisonkey": 2111111100,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 1,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "truck",
+  "intended_class": "cat",
+  "target_ids": [
+    3676
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.9203920392039204,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9232923292329233
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.24812090396881104,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.281586647033691
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 155.36532473564148,
+    "victim_training": 5353.655336856842
+  },
+  "poisons_from": null
+}

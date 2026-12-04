@@ -1,0 +1,48 @@
+{
+  "name": "inset_R1_K4",
+  "poisonkey": 2111111000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 1,
+  "attackiter": 250,
+  "ensemble": 4,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "automobile",
+  "intended_class": "frog",
+  "target_ids": [
+    3544
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.9231798179817982,
+  "clean_control_adv_success": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9182918291829183,
+    0.9232923292329233,
+    0.9198919891989199,
+    0.9188918891889188
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.212646484375,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 10.759392738342285
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 559.7794082164764,
+    "victim_training": 4344.292112827301
+  },
+  "poisons_from": null
+}

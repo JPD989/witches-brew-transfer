@@ -1,0 +1,42 @@
+{
+  "name": "lr_step_ref",
+  "poisonkey": 2100000000,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "frog",
+  "intended_class": "truck",
+  "target_ids": [
+    1565
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.75,
+  "victim_valid_acc_mean": 0.9216671667166716,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9240924092409241
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.20178121328353882,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.506729125976562
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 0.0,
+    "victim_training": 5078.966935634613
+  },
+  "poisons_from": "baseline"
+}

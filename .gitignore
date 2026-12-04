@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# data and large artefacts produced by the runs
+/data/
+/checkpoints/
+results/**/*.pt
+results/**/log.txt
+results/**/*.log
+results/**/*.png
+results/summary.md
+results/*/per_case.csv
+/runs/
+
+# official code (fetched by scripts/get_official_code.sh) and what best_match/cross.py and scratch.py write besides
+# their JSON results
+/official_code/
+/best_match/forest
+/best_match/data/
+/best_match/out_smoke/
+/best_match/out_scratch_smoke/
+/best_match/out/claims/
+/best_match/out/logs/
+/best_match/out_scratch/claims/
+/best_match/out_scratch/logs/
+best_match/**/*.pt
+
+# LaTeX build files
+reports/**/*.aux
+reports/**/*.log
+reports/**/*.out
+reports/**/*.toc
+reports/**/*.bbl
+reports/**/*.blg
+
+.DS_Store

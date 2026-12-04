@@ -1,0 +1,42 @@
+{
+  "name": "convnet_eps32",
+  "poisonkey": 2100000000,
+  "net": "ConvNet64",
+  "vnet": "ConvNet64",
+  "eps": 32.0,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "frog",
+  "intended_class": "truck",
+  "target_ids": [
+    1565
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.8388088808880888,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.8426842684268426
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.15725404024124146,
+  "perturbation": {
+    "linf": 32.0,
+    "mean_abs": 21.72085189819336
+  },
+  "timings": {
+    "surrogate_training": 456.13264751434326,
+    "brewing": 747.6267113685608,
+    "victim_training": 3621.314913034439
+  },
+  "poisons_from": null
+}

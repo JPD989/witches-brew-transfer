@@ -1,0 +1,41 @@
+{
+  "name": "steps50",
+  "poisonkey": 2111111110,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 50,
+  "ensemble": 1,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "automobile",
+  "intended_class": "ship",
+  "target_ids": [
+    9882
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 0.0,
+  "victim_valid_acc_mean": 0.9206795679567956,
+  "clean_control_adv_success": [
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9198919891989199
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.22354698181152344,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 11.593400001525879
+  },
+  "timings": {
+    "surrogate_training": 2.3446714878082275,
+    "brewing": 172.28874468803406,
+    "victim_training": 4182.116821050644
+  }
+}

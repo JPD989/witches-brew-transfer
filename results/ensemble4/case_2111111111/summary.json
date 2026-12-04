@@ -1,0 +1,48 @@
+{
+  "name": "ensemble4",
+  "poisonkey": 2111111111,
+  "net": "ResNet18",
+  "vnet": "ResNet18",
+  "eps": 16,
+  "budget": 0.01,
+  "restarts": 8,
+  "attackiter": 250,
+  "ensemble": 4,
+  "loss": "similarity",
+  "paugment": true,
+  "victim_augment": true,
+  "target_class": "automobile",
+  "intended_class": "cat",
+  "target_ids": [
+    3028
+  ],
+  "num_poisons": 500,
+  "vruns_done": 8,
+  "poison_success": 1.0,
+  "victim_valid_acc_mean": 0.9217046704670467,
+  "clean_control_adv_success": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "clean_control_valid_acc": [
+    0.9188918891889188,
+    0.9235923592359236,
+    0.9241924192419242,
+    0.9260926092609261
+  ],
+  "clean_victims_adv_success": [],
+  "clean_victims_valid_acc": [],
+  "best_alignment_loss": 0.20052620768547058,
+  "perturbation": {
+    "linf": 16.0,
+    "mean_abs": 10.723237037658691
+  },
+  "timings": {
+    "surrogate_training": 0.0,
+    "brewing": 4499.950479030609,
+    "victim_training": 4392.029478549957
+  },
+  "poisons_from": null
+}

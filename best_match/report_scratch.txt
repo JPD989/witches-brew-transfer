@@ -1,0 +1,135 @@
+clean runs: victim j | valid acc (surrogate j) | train loss after epoch 1 (surrogate j) | weight distance to surrogate j | targets predicted as the adversarial class
+0 | 0.8862 (0.8977) | 1.4690 (1.4745) | 1.225 | 0/8
+1 | 0.8901 (0.8901) | 1.4868 (1.4857) | 1.231 | 0/8
+2 | 0.8899 (0.8875) | 1.4893 (1.5072) | 1.226 | 0/8
+
+576 victims. clean networks: adversarial loss of the targets, mean over the 8 targets and 3 clean runs 9.94
+
+poison set | same init: mean loss, successes of 24 | other init: mean loss, successes of 48 | valid acc | weight distance to surrogate j
+t | 0.61, 18 | 0.57, 38 | 0.883-0.895 | 1.210-1.253
+d1.1 | 2.35, 10 | 1.69, 21 | 0.882-0.897 | 1.209-1.254
+d3 | 1.13, 16 | 1.62, 23 | 0.884-0.895 | 1.211-1.257
+d10 | 1.15, 12 | 1.09, 26 | 0.883-0.893 | 1.206-1.252
+ip_t | 6.35, 3 | 6.57, 6 | 0.882-0.892 | 1.198-1.252
+ip_d1.1 | 4.85, 7 | 4.76, 18 | 0.883-0.893 | 1.208-1.259
+ip_d3 | 4.54, 7 | 4.47, 16 | 0.883-0.894 | 1.214-1.252
+ip_d10 | 5.40, 6 | 5.48, 14 | 0.883-0.895 | 1.212-1.258
+
+==== cosine loss (Witches' Brew)
+
+adversarial loss after training: mean over targets, successes; rows = brewed on, columns = victim
+
+t
+s0 | 0.429 6S | 0.343 7S | 0.868 7S
+s1 | 0.898 5S | 0.987 5S | 0.482 6S
+s2 | 0.504 6S | 0.298 7S | 0.423 7S
+
+d1.1
+s0 | 1.993 2S | 1.483 4S | 2.034 3S
+s1 | 1.746 3S | 2.115 4S | 2.489 2S
+s2 | 1.764 4S | 0.595 5S | 2.946 4S
+
+d3
+s0 | 1.700 3S | 1.873 3S | 1.269 4S
+s1 | 1.155 4S | 0.943 6S | 2.365 3S
+s2 | 1.073 6S | 2.012 3S | 0.748 7S
+
+d10
+s0 | 1.562 2S | 1.275 4S | 1.143 4S
+s1 | 1.067 4S | 1.448 3S | 1.370 3S
+s2 | 0.927 4S | 0.756 7S | 0.436 7S
+
+D = L(damped) - L(t), same target and same victim
+
+d1.1: mean D over targets, rows = brewed on, columns = victim
+s0 | +1.564 | +1.139 | +1.166
+s1 | +0.848 | +1.128 | +2.006
+s2 | +1.260 | +0.298 | +2.523
+  same init: per target, mean over the (brewed on, victim) pairs; over targets: +1.738 [+0.333, +3.144], median +1.257, D < 0 on 0/8 targets
+  other init: per target, mean over the (brewed on, victim) pairs; over targets: +1.120 [+0.512, +1.727], median +1.127, D < 0 on 0/8 targets
+
+d3: mean D over targets, rows = brewed on, columns = victim
+s0 | +1.272 | +1.530 | +0.401
+s1 | +0.257 | -0.045 | +1.883
+s2 | +0.569 | +1.714 | +0.325
+  same init: per target, mean over the (brewed on, victim) pairs; over targets: +0.517 [-0.653, +1.687], median +0.358, D < 0 on 2/8 targets
+  other init: per target, mean over the (brewed on, victim) pairs; over targets: +1.059 [+0.025, +2.092], median +0.335, D < 0 on 0/8 targets
+
+d10: mean D over targets, rows = brewed on, columns = victim
+s0 | +1.133 | +0.932 | +0.276
+s1 | +0.169 | +0.460 | +0.888
+s2 | +0.423 | +0.458 | +0.013
+  same init: per target, mean over the (brewed on, victim) pairs; over targets: +0.535 [-0.068, +1.139], median +0.354, D < 0 on 1/8 targets
+  other init: per target, mean over the (brewed on, victim) pairs; over targets: +0.524 [-0.009, +1.057], median +0.417, D < 0 on 1/8 targets
+
+==== inner-product loss
+
+adversarial loss after training: mean over targets, successes; rows = brewed on, columns = victim
+
+ip_t
+s0 | 6.602 1S | 6.039 1S | 7.482 1S
+s1 | 6.550 1S | 5.380 1S | 5.697 1S
+s2 | 7.001 1S | 6.623 1S | 7.069 1S
+
+ip_d1.1
+s0 | 5.545 2S | 5.430 1S | 4.435 2S
+s1 | 4.687 4S | 4.607 3S | 4.053 4S
+s2 | 5.346 3S | 4.608 4S | 4.401 2S
+
+ip_d3
+s0 | 5.647 1S | 3.940 2S | 5.147 2S
+s1 | 3.707 4S | 3.268 4S | 3.597 4S
+s2 | 5.435 2S | 5.011 2S | 4.691 2S
+
+ip_d10
+s0 | 6.152 2S | 5.548 2S | 5.653 1S
+s1 | 4.207 4S | 4.328 2S | 5.303 3S
+s2 | 5.855 2S | 6.304 2S | 5.720 2S
+
+D = L(ip_damped) - L(ip_t), same target and same victim
+
+ip_d1.1: mean D over targets, rows = brewed on, columns = victim
+s0 | -1.058 | -0.608 | -3.047
+s1 | -1.863 | -0.773 | -1.644
+s2 | -1.655 | -2.016 | -2.667
+  same init: per target, mean over the (brewed on, victim) pairs; over targets: -1.499 [-2.653, -0.345], median -1.685, D < 0 on 6/8 targets
+  other init: per target, mean over the (brewed on, victim) pairs; over targets: -1.806 [-3.383, -0.228], median -1.724, D < 0 on 7/8 targets
+
+ip_d3: mean D over targets, rows = brewed on, columns = victim
+s0 | -0.955 | -2.099 | -2.335
+s1 | -2.844 | -2.112 | -2.099
+s2 | -1.567 | -1.613 | -2.378
+  same init: per target, mean over the (brewed on, victim) pairs; over targets: -1.815 [-2.789, -0.841], median -1.771, D < 0 on 8/8 targets
+  other init: per target, mean over the (brewed on, victim) pairs; over targets: -2.093 [-3.190, -0.995], median -2.362, D < 0 on 8/8 targets
+
+ip_d10: mean D over targets, rows = brewed on, columns = victim
+s0 | -0.451 | -0.490 | -1.829
+s1 | -2.343 | -1.052 | -0.393
+s2 | -1.147 | -0.319 | -1.348
+  same init: per target, mean over the (brewed on, victim) pairs; over targets: -0.950 [-2.063, +0.163], median -1.036, D < 0 on 6/8 targets
+  other init: per target, mean over the (brewed on, victim) pairs; over targets: -1.087 [-2.098, -0.076], median -0.865, D < 0 on 7/8 targets
+
+D = L(ip_damped) - L(Witches' Brew t), same target and same victim
+
+ip_d1.1: mean D over targets, rows = brewed on, columns = victim
+s0 | +5.116 | +5.087 | +3.567
+s1 | +3.789 | +3.620 | +3.570
+s2 | +4.842 | +4.310 | +3.979
+  same init: per target, mean over the (brewed on, victim) pairs; over targets: +4.238 [+0.766, +7.711], median +3.578, D < 0 on 1/8 targets
+  other init: per target, mean over the (brewed on, victim) pairs; over targets: +4.194 [+0.412, +7.977], median +3.551, D < 0 on 2/8 targets
+
+ip_d3: mean D over targets, rows = brewed on, columns = victim
+s0 | +5.219 | +3.597 | +4.279
+s1 | +2.808 | +2.281 | +3.115
+s2 | +4.931 | +4.713 | +4.268
+  same init: per target, mean over the (brewed on, victim) pairs; over targets: +3.922 [+0.901, +6.944], median +3.037, D < 0 on 0/8 targets
+  other init: per target, mean over the (brewed on, victim) pairs; over targets: +3.907 [+0.678, +7.136], median +3.474, D < 0 on 1/8 targets
+
+ip_d10: mean D over targets, rows = brewed on, columns = victim
+s0 | +5.723 | +5.205 | +4.786
+s1 | +3.309 | +3.341 | +4.821
+s2 | +5.350 | +6.007 | +5.297
+  same init: per target, mean over the (brewed on, victim) pairs; over targets: +4.787 [+1.600, +7.974], median +4.629, D < 0 on 1/8 targets
+  other init: per target, mean over the (brewed on, victim) pairs; over targets: +4.913 [+1.281, +8.545], median +4.562, D < 0 on 1/8 targets
+
+one row per victim: results_scratch.csv, next to the out_scratch directory
